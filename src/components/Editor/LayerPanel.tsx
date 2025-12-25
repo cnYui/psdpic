@@ -5,9 +5,11 @@ import { FolderOutlined, FileImageOutlined } from '@ant-design/icons';
 
 interface LayerPanelProps {
   psdData: Psd | null;
+  selectedLayerId: string;
+  onSelectLayer: (id: string) => void;
 }
 
-const LayerPanel: React.FC<LayerPanelProps> = ({ psdData }) => {
+const LayerPanel: React.FC<LayerPanelProps> = ({ psdData, selectedLayerId, onSelectLayer }) => {
   if (!psdData) return <div style={{ padding: 20 }}>暂无图层信息</div>;
 
   const convertToTreeData = (layers: Layer[], parentKey: string = '0'): any[] => {
@@ -34,9 +36,13 @@ const LayerPanel: React.FC<LayerPanelProps> = ({ psdData }) => {
         showIcon
         defaultExpandAll
         treeData={treeData}
-        selectable
+        selectedKeys={[selectedLayerId]}
         onSelect={(selectedKeys) => {
-          console.log('Selected:', selectedKeys);
+          if (selectedKeys.length > 0) {
+            onSelectLayer(selectedKeys[0] as string);
+          } else {
+            onSelectLayer('');
+          }
         }}
       />
     </div>
